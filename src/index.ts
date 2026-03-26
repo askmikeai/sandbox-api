@@ -1,4 +1,5 @@
 import express from "express";
+import { healthRouter } from "./routes/health.js";
 import { usersRouter } from "./routes/users.js";
 
 const app = express();
@@ -10,6 +11,7 @@ app.get("/", (_req, res) => {
   res.json({ name: "sandbox-api", version: "1.0.0" });
 });
 
+app.use("/health", healthRouter);
 app.use("/users", usersRouter);
 
 app.listen(PORT, () => {
